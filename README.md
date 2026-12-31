@@ -14,13 +14,18 @@ An unofficial LANDI M20 port of [Elise616/word-plus-one](https://github.com/Elis
 
 <img src="docs/images/KITCHEN-003.png" width="243" alt="马克杯单词卡样张">
 
-## 准备
+## 直接安装
+
+在 [Releases](https://github.com/willcai456/word-plus-one-m20/releases) 下载 APK，用 `adb install -r` 或在允许安装本地应用的 M20 上打开。更新时直接覆盖安装，卸载会清空单词本。
+
+## 从源码构建
+
 
 - JDK 17、Android SDK Platform 34、Python 3.9+。
 - **OmniDriver AAR**：联迪的专有 SDK，本仓库不提供。请向联迪或你的设备供应商获取 `xsuite-omnidriver-api` 0.10.1，放进 `app/libs/`，该目录只留一个 AAR。设备上的 OmniDriver 服务需不低于 1.4.0，可在应用的设备状态页查看。
 - **识别模型**：运行 `python3 tools/fetch_models.py`，约 205 MB，脚本会校验 SHA-256。
 
-## 构建和安装
+### 编译
 
 ```sh
 ./gradlew :app:testDebugUnitTest :app:assembleDebug
