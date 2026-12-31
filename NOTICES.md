@@ -8,7 +8,7 @@
 | [YOLOX-Tiny](https://github.com/Megvii-BaseDetection/YOLOX) | 80 类定位。上游 Apache-2.0，模型下载地址见 SOURCES.txt |
 | [MobileNetV2](https://github.com/onnx/models/tree/main/validated/vision/classification/mobilenet) | 候选词分类，详见 MobileNet.md。词表参考 [ImageNet 标签顺序](https://github.com/pytorch/hub/blob/master/imagenet_classes.txt)，项目中简化并配中文 |
 | [ONNX Runtime 1.20.0](https://github.com/microsoft/onnxruntime) | 安卓和桌面推理，MIT，附第三方声明 |
-| [SUNMI printerlibrary 1.0.18](https://central.sonatype.com/artifact/com.sunmi/printerlibrary/1.0.18) | 内置小票打印机，发布元数据标明 Apache-2.0 |
+| LANDI OmniDriver API | 内置打印机接口，联迪专有 SDK，不随源码分发，使用条款以联迪为准 |
 | [Nunito](https://github.com/google/fonts/tree/main/ofl/nunito) | 词卡英文字体，SIL Open Font License 1.1 |
 | [Gradle Wrapper 8.9](https://github.com/gradle/gradle/tree/v8.9.0/gradle/wrapper) | 官方启动脚本与 JAR。授权文本见 notices/Gradle-LICENSE.txt |
 | [Apple Vision](https://developer.apple.com/documentation/vision/vngenerateforegroundinstancemaskrequest) | 自选的 Mac 端调用操作系统框架，未包含苹果模型或框架 |

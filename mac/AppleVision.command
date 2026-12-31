@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# USB-only companion for the user's SUNMI V2s and Mac. No listening ports.
+# USB-only companion for the user's LANDI M20 and Mac. No listening ports.
 import os, pathlib, shutil, subprocess, sys, re, time
 base=pathlib.Path(__file__).resolve().parent
 sdk=shutil.which('adb') or str(pathlib.Path.home()/'Library/Android/sdk/platform-tools/adb')
@@ -8,15 +8,14 @@ if not pathlib.Path(sdk).is_file():
 binary=base/'MacLift'
 if not binary.is_file():
     subprocess.run(['xcrun','swiftc',str(base/'Lift.swift'),'-o',str(binary)],check=True)
-app_id='studio.shici.dev' if '--dev' in sys.argv else 'studio.shici'
+app_id='studio.shici.m20.dev' if '--dev' in sys.argv else 'studio.shici.m20'
 remote='/sdcard/Android/data/'+app_id+'/files/cutout'
 print('目标应用：'+app_id,flush=True)
 def adb(*args,buf=None,limit=7):
     return subprocess.run([str(sdk),'-d',*args],input=buf,stdout=subprocess.PIPE,stderr=subprocess.PIPE,timeout=limit,check=True).stdout
 def main():
-    if b'V2s' not in adb('shell','getprop ro.product.model'):
-        print('请只连接一台已开启 USB 调试的商米 V2s。');return
-    print('已连接 V2s。请在「单词 +1」中拍照，点「选主体 → 用 Mac 抠图」。')
+    model=adb('shell','getprop ro.product.model').decode().strip()
+    print('已连接 '+model+'。请在「单词 +1」中拍照，点「选主体 → 用 Mac 抠图」。')
     print('只有点击该按钮时，才会通过 USB 传输当前照片。没有网络上传。')
     print('按 Control+C 结束。闲置 15 分钟后会自动关闭。',flush=True)
     seen=set()
@@ -43,5 +42,5 @@ def main():
 try:main()
 except KeyboardInterrupt:print('已关闭。')
 except (OSError,subprocess.SubprocessError):
-    print('未能连接。请检查 USB 数据线、Android 平台工具和 V2s 上的调试授权，再重新打开。')
+    print('未能连接。请检查 USB 数据线、Android 平台工具和 M20 上的调试授权，再重新打开。')
     sys.exit(1)

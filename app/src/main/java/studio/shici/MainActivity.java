@@ -17,7 +17,7 @@ import java.io.*;
 import java.util.*;
 import java.util.concurrent.*;
 
-public final class MainActivity extends Activity {
+public final class MainActivity extends Activity implements Printer.Page {
     private WebView web;
     private Printer printer;
     private TextToSpeech voice;
@@ -31,7 +31,7 @@ public final class MainActivity extends Activity {
         worker.execute(()->AppleLink.clean(this));
         getWindow().setStatusBarColor(0xfffaf8ef);getWindow().setNavigationBarColor(0xfffaf8ef);
         getWindow().getDecorView().setSystemUiVisibility(View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR|View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR);
-        printer=new Printer(this);
+        printer=new Printer(this,this);
         web=new WebView(this);setContentView(web);
         WebSettings cfg=web.getSettings();cfg.setJavaScriptEnabled(true);cfg.setDomStorageEnabled(true);
         cfg.setAllowFileAccess(false);cfg.setAllowContentAccess(false);cfg.setTextZoom(100);
@@ -79,7 +79,7 @@ public final class MainActivity extends Activity {
         web.removeJavascriptInterface("Terminal");web.destroy();super.onDestroy();
     }
     void js(String code){runOnUiThread(()->{if(!closed)web.evaluateJavascript(code,null);});}
-    void message(String fn,String text){js(fn+"("+JSONObject.quote(text)+")");}
+    @Override public void message(String fn,String text){js(fn+"("+JSONObject.quote(text)+")");}
     private void camera(){
         if(checkSelfPermission(Manifest.permission.CAMERA)!=PackageManager.PERMISSION_GRANTED)
             requestPermissions(new String[]{Manifest.permission.CAMERA},PHOTO);

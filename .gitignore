@@ -30,3 +30,6 @@ __pycache__/
 /screenshots/
 *.mobileprovision
 .model-*/
+
+# LANDI SDK is proprietary, do not publish it.
+/app/libs/*.aar

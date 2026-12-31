@@ -18,9 +18,8 @@ Microsoft ONNX Runtime 1.20.0
 https://github.com/microsoft/onnxruntime
 See ONNXRuntime-MIT.txt and ONNXRuntime-ThirdPartyNotices.txt
 
-SUNMI printerlibrary 1.0.18
-https://central.sonatype.com/artifact/com.sunmi/printerlibrary/1.0.18
-See Apache-2.0.txt
+LANDI OmniDriver API
+Proprietary LANDI SDK, supplied separately.
 
 Nunito variable typeface
 https://github.com/google/fonts/tree/main/ofl/nunito
